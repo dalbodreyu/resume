@@ -1,0 +1,191 @@
+/* Apple-inspired Custom Styles */
+
+* {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth section transitions */
+section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header always visible */
+header {
+    opacity: 1;
+    transform: none;
+}
+
+/* Profile image hover effect */
+.w-40.h-40 {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.w-40.h-40:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Card hover lift effect */
+.experience-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Skill card press effect */
+.skill-card {
+    transition: all 0.2s ease;
+}
+
+.skill-card:active {
+    transform: scale(0.98);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Selection color */
+::selection {
+    background: #1d1d1f;
+    color: #ffffff;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Loading animation for hero */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header > div > * {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+header > div > * {
+    opacity: 0;
+}
+
+header > div > *:nth-child(1) { animation-delay: 0.1s; }
+header > div > *:nth-child(2) { animation-delay: 0.2s; }
+header > div > *:nth-child(3) { animation-delay: 0.3s; }
+header > div > *:nth-child(4) { animation-delay: 0.4s; }
+header > div > *:nth-child(5) { animation-delay: 0.5s; }
+header > div > *:nth-child(6) { animation-delay: 0.6s; }
+
+/* Skill tags */
+.skill-tag {
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-radius: 0.75rem;
+    background-color: white;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: #374151;
+    transition: all 0.2s ease;
+    cursor: default;
+    border: 1px solid #e5e7eb;
+}
+
+.skill-tag:hover {
+    background-color: #1f2937;
+    color: white;
+    border-color: #1f2937;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Project card hover */
+.project-card {
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Profile image - updated size */
+.w-44.h-44 {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.w-44.h-44:hover {
+    transform: scale(1.05);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigation blur effect enhancement */
+nav {
+    transition: background-color 0.3s ease;
+}
+
+/* Smooth link hover in nav */
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #1f2937;
+    transition: width 0.2s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
